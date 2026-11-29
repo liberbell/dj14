@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'account',
     'mathfilters',
     'debug_toolbar',
+    'crispy_forms',
 ]
 
 MIDDLEWARE = [
