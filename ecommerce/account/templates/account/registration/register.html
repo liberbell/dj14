@@ -15,14 +15,9 @@
             <form action="" method="post" autocomplete="off">
                 {% csrf_token %}
                 {{ form.username | as_crispy_field }}
-                <br>
                 {{ form.email | as_crispy_field }}
-                <br>
                 {{ form.password1 | as_crispy_field }}
-                <br>
                 {{ form.password2 | as_crispy_field }}
-
-                <br><br>
 
                 <button type="submit" class="btn btn-dard btn-lg w-100 btn-block p-2" style="background-color: #343a40; border-color: #343a40; color: #ffffff;">&nbsp; Create Account</button>
             </form>
