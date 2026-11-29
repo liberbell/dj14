@@ -15,6 +15,12 @@
             <form action="" method="post" autocomplete="off">
                 {% csrf_token %}
                 {{ form.username | as_crispy_field }}
+                <br>
+                {{ form.email | as_crispy_field }}
+                <br>
+                {{ form.password1 | as_crispy_field }}
+                <br>
+                {{ form.password2 | as_crispy_field }}
 
                 <br><br>
 
