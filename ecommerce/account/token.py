@@ -8,3 +8,5 @@ class UserVerificationTokenGenerator(PasswordResetTokenGenerator):
         ts = six.text_type(timestamp)
         is_active = six.text_type(user.is_active)
         return f"{user_id}{ts}{is_active}"
+    
+user_tokenizer_generator = UserVerificationTokenGenerator()
