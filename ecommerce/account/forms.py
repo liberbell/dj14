@@ -18,7 +18,7 @@ class CreateUserForm(UserCreationForm):
         email = self.cleaned_data.get("email")
         
         if User.objects.filter(email=email).exists():
-            raise forms.validationError("This email is invalid")
+            raise forms.ValidationError("This email is invalid")
         
         if len(email >= 200):
             raise forms.ValidationError("Your email is too long")
