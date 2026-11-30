@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from .forms import CreateUserForm
+from django.contrib.sites.shortcuts import get_current_site
 
 # Create your views here.
 def register(request):
