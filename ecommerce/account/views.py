@@ -19,6 +19,12 @@ def register(request):
             
             user.save()
             
+            current_site = get_current_site(request)
+            subject = "Account verification"
+            message = 
+            
+            render_to_string("account")
+            
             return redirect("email-verification-sent")
         
     context = {"form": form}
