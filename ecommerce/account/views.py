@@ -21,9 +21,11 @@ def register(request):
             
             current_site = get_current_site(request)
             subject = "Account verification"
-            message = 
-            
-            render_to_string("account")
+            message = render_to_string("account/registration/email-verification.html", {
+                'user': user,
+                'domain': current_site.domain,
+                'uid': urlsafe_base64_encode(force_bytes(user.pk)),
+            })
             
             return redirect("email-verification-sent")
         
