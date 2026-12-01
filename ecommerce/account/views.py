@@ -19,7 +19,7 @@ def register(request):
             
             user.save()
             
-            return redirect("store")
+            return redirect("email-verification-sent")
         
     context = {"form": form}
     
