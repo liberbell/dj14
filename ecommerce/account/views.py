@@ -5,7 +5,7 @@ from django.contrib.sites.shortcuts import get_current_site
 from django.template.loader import render_to_string
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
-from .token import user_tokenizer_generator
+from .token import user_tokenizer_generate
 
 # Create your views here.
 def register(request):
@@ -26,7 +26,7 @@ def register(request):
                 'user': user,
                 'domain': current_site.domain,
                 'uid': urlsafe_base64_encode(force_bytes(user.pk)),
-                'token': user_tokenizer_generator.make_token(user),
+                'token': user_tokenizer_generate.make_token(user),
             })
             
             user.email_user(subject=subject, message=message)
@@ -40,6 +40,10 @@ def register(request):
 def email_verification(request, uidb64, token):
     uid = force_str(urlsafe_base64_decode(uidb64))
     user = User.object.get()
+    
+    if user and user_tokenizer_generate:
+        pass
+        
 
 def email_verification_sent(request):
     pass
