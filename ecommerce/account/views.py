@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from .forms import CreateUserForm
+from django.contrib.auth.models import User
 from django.contrib.sites.shortcuts import get_current_site
 from django.template.loader import render_to_string
 from django.utils.encoding import force_bytes, force_str
@@ -36,8 +37,9 @@ def register(request):
     
     return render(request, "account/registration/register.html", context=context)
 
-def email_verification(request):
-    pass
+def email_verification(request, uidb64, token):
+    uid = force_str(urlsafe_base64_decode(uidb64))
+    user = User.object.get()
 
 def email_verification_sent(request):
     pass
