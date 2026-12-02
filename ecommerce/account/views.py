@@ -45,7 +45,10 @@ def email_verification(request, uidb64, token):
         user.is_active = True
         user.save()
         
-        return user
+        return redirect("email-verification-success")
+    
+    else:
+        return redirect("email-verification-failed")
         
 
 def email_verification_sent(request):
