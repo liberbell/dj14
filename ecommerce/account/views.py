@@ -41,8 +41,11 @@ def email_verification(request, uidb64, token):
     uid = force_str(urlsafe_base64_decode(uidb64))
     user = User.object.get()
     
-    if user and user_tokenizer_generate:
-        pass
+    if user and user_tokenizer_generate.check_token(user, token):
+        user.is_active = True
+        user.save()
+        
+        return user
         
 
 def email_verification_sent(request):
