@@ -147,11 +147,14 @@ MAILERS = {
             "host": "localhost",
             "port": "1025",
             "use_tls": False,
+            "use_ssl": False,
             "username": "007@bond.com",
             "password": "licensetokill",
         },
     },
 }
+
+DEFAULT_FROM_EMAIL = "admin@bond.com"
 
 INTERNAL_IPS = [
     "127.0.0.1",
