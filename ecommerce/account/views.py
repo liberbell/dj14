@@ -29,6 +29,7 @@ def register(request):
                 'token': user_tokenizer_generate.make_token(user),
             })
             
+            print(message)
             user.email_user(subject=subject, message=message)
             
             return redirect("email-verification-sent")
