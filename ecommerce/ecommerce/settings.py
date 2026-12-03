@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -141,7 +142,13 @@ MEDIA_ROOT = BASE_DIR / 'static/media'
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        "OPTIONS": {
+            "host": "smtp.example.net",
+            "use_tls": False,
+            "username": os.environ["EMAIL_ACCOUNT_ID"],
+            "password": os.environ["EMAIL_API_KEY"],
+        },
     },
 }
 
