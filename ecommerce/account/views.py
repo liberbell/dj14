@@ -38,8 +38,8 @@ def register(request):
     return render(request, "account/registration/register.html", context=context)
 
 def email_verification(request, uidb64, token):
-    uid = force_str(urlsafe_base64_decode(uidb64))
-    user = User.object.get()
+    unique_id = force_str(urlsafe_base64_decode(uidb64))
+    user = User.object.get(pk=unique_id)
     
     if user and user_tokenizer_generate.check_token(user, token):
         user.is_active = True
