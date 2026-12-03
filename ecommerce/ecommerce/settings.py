@@ -144,10 +144,11 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
         "OPTIONS": {
-            "host": "smtp.example.net",
+            "host": "localhost",
+            "port": "1025",
             "use_tls": False,
-            "username": os.environ["EMAIL_ACCOUNT_ID"],
-            "password": os.environ["EMAIL_API_KEY"],
+            "username": "007@bond.com",
+            "password": "licensetokill",
         },
     },
 }
