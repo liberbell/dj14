@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from .forms import CreateUserForm
+from .forms import CreateUserForm, LoginForm
 from django.contrib.auth.models import User
 from django.contrib.sites.shortcuts import get_current_site
 from django.template.loader import render_to_string
@@ -67,4 +67,7 @@ def email_verification_failed(request):
     return render(request, "account/registration/email-verification-failed.html")
 
 def my_login(request):
-    pass
+    
+    form = LoginForm()
+    if request.method == "POST":
+        form = LoginForm(request, data=request.POST)
