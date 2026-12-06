@@ -85,3 +85,7 @@ def my_login(request):
     context = {"form": form}
     
     return render(request, "account/my-login.html", context=context)
+
+
+def dashboard(request):
+    pass
