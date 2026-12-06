@@ -8,6 +8,7 @@ from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from .token import user_tokenizer_generate
 from django.contrib.auth.models import auth
 from django.contrib.auth import authenticate, login, logout
+import logging
 
 # Create your views here.
 def register(request):
@@ -79,12 +80,21 @@ def my_login(request):
             user = authenticate(request, username=username, password=password)
             if user is not None:
                 auth.login(request, user)
-                
-                return redirect(request, "dashboard")
+                logging.info(f"ログイン成功: {username}")
+                return redirect("dashboard")
+            else:
+                logging.warning(f"認証失敗（ユーザー不一致または無効）: {username}")
+        else:
+            logging.warning(f"ログインフォームエラー (ユーザー: {request.POST.get('username')}): {form.errors.as_text()}")
     
     context = {"form": form}
     
     return render(request, "account/my-login.html", context=context)
+
+
+def user_logout(request):
+    pass
+    
 
 
 def dashboard(request):
