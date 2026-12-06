@@ -93,8 +93,9 @@ def my_login(request):
 
 
 def user_logout(request):
-    pass
     
+    auth.logout(request)
+    return redirect("store")
 
 
 def dashboard(request):
