@@ -77,3 +77,11 @@ def my_login(request):
             password = request.POST.get("password")
             
             user = authenticate(request, username=username, password=password)
+            if user is not None:
+                auth.login(request, user)
+                
+                return redirect(request, "")
+    
+    context = {"form": form}
+    
+    return render(request, "account/my-login.html", context=context)
