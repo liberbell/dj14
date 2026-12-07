@@ -19,7 +19,7 @@
             <li>Manage your account</li>
             <li>Logout of your account</li>
             <br>
-            <a class="btn btn-dark text-white" href="{% url 'user-logout' %}"> Logout </a>
+            
         </div>
         <br>
         <div class="container bg-white shadow-md p-5 form-layout">
@@ -28,5 +28,9 @@
         <br>
         <div class="container bg-white shadow-md p-5 form-layout">
             <h4>Manage your account</h4>
+            <br>
+            <a class="btn btn-dark text-white" type="button" href="{% url '' %}"> Profile Management </a>
+            <br>
+            <a class="btn btn-dark text-white" type="button" href="{% url 'user-logout' %}"> Logout </a>
         </div>
 {% endblock content %}
