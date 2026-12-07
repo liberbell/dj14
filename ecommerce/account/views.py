@@ -9,6 +9,7 @@ from .token import user_tokenizer_generate
 from django.contrib.auth.models import auth
 from django.contrib.auth import authenticate, login, logout
 import logging
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 def register(request):
@@ -97,7 +98,7 @@ def user_logout(request):
     auth.logout(request)
     return redirect("store")
 
-
+@login_required(login_url="my-login")
 def dashboard(request):
     
     return render(request, "account/dashboard.html")
