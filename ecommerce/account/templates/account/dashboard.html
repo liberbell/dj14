@@ -13,7 +13,7 @@
         <br>
         <div class="container bg-white shadow-md p-5 form-layout">
             <h1>Welcome, {{ user }}</h1>
-            <hr>
+            <hr class="opacity-100">
             <p>This is your dashboard.</p>
             <li>Track your orders</li>
             <li>Manage your account</li>
@@ -24,16 +24,16 @@
         <br>
         <div class="container bg-white shadow-md p-5 form-layout">
             <h4>Track your orders</h4>
-            <hr>
-            
+            <hr class="opacity-100">
+
         </div>
         <br>
         <div class="container bg-white shadow-md p-5 form-layout">
             <h4>Manage your account</h4>
-            <hr>
+            <hr class="opacity-100">
             <a class="btn btn-dark text-white" type="button" href="{% url 'user-logout' %}"> Profile Management </a>
             <br>
             <br>
-            <a class="btn btn-dark text-white" type="button" href="{% url 'user-logout' %}"> Logout </a>
+            <a class="btn btn-danger text-white" type="button" href="{% url 'user-logout' %}"> Logout </a>
         </div>
 {% endblock content %}
