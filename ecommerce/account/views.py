@@ -106,7 +106,7 @@ def dashboard(request):
 @login_required(login_url="my-login")
 def profile_management(request):
     
-    return render(request, "account/profile-managemet.html")
+    return render(request, "account/profile-management.html")
 
 @login_required(login_url="my-login")
 def delete_account(request):
