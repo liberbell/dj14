@@ -81,12 +81,12 @@ def my_login(request):
             user = authenticate(request, username=username, password=password)
             if user is not None:
                 auth.login(request, user)
-                logging.info(f"ログイン成功: {username}")
+                logging.info(f"login successful: {username}")
                 return redirect("dashboard")
             else:
-                logging.warning(f"認証失敗（ユーザー不一致または無効）: {username}")
+                logging.warning(f"authentication failed（user cant authenticate or not active）: {username}")
         else:
-            logging.warning(f"ログインフォームエラー (ユーザー: {request.POST.get('username')}): {form.errors.as_text()}")
+            logging.warning(f"login form error (user: {request.POST.get('username')}): {form.errors.as_text()}")
     
     context = {"form": form}
     
