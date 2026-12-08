@@ -108,6 +108,11 @@ def profile_management(request):
     
     if request.method == "POST":
         user_form = UpdateUserForm(request.POST, instance=request.user)
+        
+        if user_form.is_valid():
+            user_form.save()
+            
+            return redirect("profile-management")
     
     return render(request, "account/profile-management.html")
 
