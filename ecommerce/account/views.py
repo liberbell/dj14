@@ -112,9 +112,12 @@ def profile_management(request):
         if user_form.is_valid():
             user_form.save()
             
-            return redirect("profile-management")
+            return redirect("dashboard")
+        
+    user_form = UpdateUserForm(instance=request.user)
+    context = {"user_form": user_form}
     
-    return render(request, "account/profile-management.html")
+    return render(request, "account/profile-management.html", context=context)
 
 @login_required(login_url="my-login")
 def delete_account(request):
