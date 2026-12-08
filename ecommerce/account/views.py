@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from .forms import CreateUserForm, LoginForm
+from .forms import CreateUserForm, LoginForm, UpdateUserForm
 from django.contrib.auth.models import User
 from django.contrib.sites.shortcuts import get_current_site
 from django.template.loader import render_to_string
@@ -105,6 +105,9 @@ def dashboard(request):
 
 @login_required(login_url="my-login")
 def profile_management(request):
+    
+    if request.method == "POST":
+        user_form = UpdateUserForm(request.POST, instance=request.user)
     
     return render(request, "account/profile-management.html")
 
