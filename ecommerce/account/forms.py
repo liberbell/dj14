@@ -36,12 +36,12 @@ class UpdateUserForm(forms.ModelForm):
     password = None
     
     class Meta:
-            
-            model = User
-            fields = ["username", "email"]
-            exclude = ["password1", "password2"]
-    
-    class Meta:
         model = User
+        
         fields = ["username", "email"]
         exclude = ["password1", "password2"]
+        
+    def __init__(self, *args, **kwargs):
+            super(CreateUserForm, self).__init__(*args, **kwargs)
+            
+            self.fields["email"].required = True
