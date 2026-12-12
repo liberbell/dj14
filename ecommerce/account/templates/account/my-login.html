@@ -14,7 +14,7 @@
         <br>
         <div class="container bg-white shadow-md p-5 form-layout">
             <h3>Login to your account</h3>
-            <br>
+            <hr class="opacity-100">
             <br>
             <form action="" method="post" autocomplete="off">
                 {% csrf_token %}
@@ -25,6 +25,8 @@
                 <br><br>
                 <div class="text-center">
                     <a href="{% url 'register' %}">Dont`t have an account?</a>
+                    <br>
+                    <a href="{% url 'register' %}">Forgotten your password?</a>
                 </div>
             </form>
         </div>
