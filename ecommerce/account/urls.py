@@ -14,4 +14,5 @@ urlpatterns = [
     path('profile-management', views.profile_management, name='profile-management'),
     path('delete-account', views.delete_account, name='delete-account'),
     path('reset_password', auth_view.PasswordResetView.as_view(), name='password_reset'),
+    path('reset_password_sent', auth_view.PasswordResetDoneView.as_view(), name='password_reset_done'),
 ]
