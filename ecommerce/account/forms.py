@@ -42,14 +42,14 @@ class UpdateUserForm(forms.ModelForm):
         exclude = ["password1", "password2"]
         
     def __init__(self, *args, **kwargs):
-            super(CreateUserForm, self).__init__(*args, **kwargs)
+            super().__init__(*args, **kwargs)
             
             self.fields["email"].required = True
             
     def clean_email(self):
         email = self.cleaned_data.get("email")
         
-        if User.objects.filter(email=email).exists():
+        if User.objects.filter(email=email).exclude(pk=self.instance.pk).exists():
             raise forms.ValidationError("This email is invalid")
         
         if len(email) >= 200:
