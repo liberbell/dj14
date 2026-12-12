@@ -15,4 +15,6 @@ urlpatterns = [
     path('delete-account', views.delete_account, name='delete-account'),
     path('reset_password', auth_view.PasswordResetView.as_view(), name='password_reset'),
     path('reset_password_sent', auth_view.PasswordResetDoneView.as_view(), name='password_reset_done'),
+    path('reset/<uidb64>/<token>/', auth_view.PasswordResetCompleteView.as_view(), name='password_reset_confirm'),
+    path('reset_password_complete', auth_view.PasswordResetCompleteView.as_view(), name='password_reset_complete'),
 ]
