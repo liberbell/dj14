@@ -138,6 +138,7 @@ def delete_account(request):
     if request.method == "POST":
         user.delete()
         
+        messages.success(request, "User delete success")
         return redirect("store")
     
     return render(request, "account/delete-account.html")
