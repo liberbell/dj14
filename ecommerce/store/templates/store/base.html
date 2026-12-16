@@ -102,6 +102,15 @@
             </ul>
         </div>
     </nav>
+    
+    {% for message in messages %}
+        
+        {% if message.level == DEFAULT_MESSAGES %}
+            
+        {% endif %}
+            
+    {% endfor %}
+        
 <body>
     
     {% block content %}

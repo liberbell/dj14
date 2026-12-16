@@ -10,6 +10,7 @@ from django.contrib.auth.models import auth
 from django.contrib.auth import authenticate, login, logout
 import logging
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 
 # Create your views here.
 def register(request):
@@ -101,10 +102,12 @@ def user_logout(request):
                 continue
             else:
                 del request.session[key]
+                
     except KeyError:
         pass
     
-    auth.logout(request)
+    messages.success(request, "Logout success")
+    
     return redirect("store")
 
 @login_required(login_url="my-login")
