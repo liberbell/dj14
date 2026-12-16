@@ -106,7 +106,7 @@
     {% for message in messages %}
         
         {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
-            {{ message }}
+            <h6 class="alert alert-success text-center">{{ message }}</h6>
         {% endif %}
             
     {% endfor %}
