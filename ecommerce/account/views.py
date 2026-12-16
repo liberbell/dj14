@@ -95,6 +95,12 @@ def my_login(request):
 
 def user_logout(request):
     
+    for key in list(request.session.keys()):
+        if key == "session_key":
+            continue
+        else:
+            del request.session[key]
+            
     auth.logout(request)
     return redirect("store")
 
