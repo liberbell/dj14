@@ -23,6 +23,7 @@
 
                 <button type="submit" class="btn btn-dark text-white w-100" style="background-color: #343a40; border-color: #343a40; color: #ffffff;"><i class="fa-solid fa-key"></i>&nbsp; Login </button>
                 <br><br>
+                {{ form.non_field_errors }}
                 <div class="text-center">
                     <a href="{% url 'register' %}">Dont`t have an account?</a>
                     <br>
