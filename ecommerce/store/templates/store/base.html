@@ -54,12 +54,12 @@
                 
                 {% if user.is_authenticated %}
                     <li class="nav-item">
-                        <a class="btn btn-alert navbar-btn text-white" type="button"  href="{% url 'dashboard' %}"> Dashboard </a>
+                        <a class="btn btn-alert navbar-btn text-white" type="button"  href="{% url 'dashboard' %}"><i class="fa-solid fa-house"></i>&nbsp; Dashboard </a>
                     </li>
 
                 {% else %}
                     <li class="nav-item">
-                        <a class="btn btn-alert navbar-btn text-white" type="button"  href="{% url 'register' %}"> Register </a>
+                        <a class="btn btn-alert navbar-btn text-white" type="button"  href="{% url 'register' %}"><i class="fa-regular fa-registered"></i>&nbsp; Register </a>
                     </li>
                 {% endif %}
                     
