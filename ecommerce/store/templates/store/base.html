@@ -67,11 +67,11 @@
                 
                 {% if user.is_authenticated %}
                     <li class="nav-item">
-                        <a class="btn btn-alert navbar-btn text-white" type="button"  href="{% url 'user-logout' %}"> Log out </a>
+                        <a class="btn btn-alert navbar-btn text-white" type="button"  href="{% url 'user-logout' %}"><i class="fa-solid fa-right-from-bracket"></i>&nbsp; Log out </a>
                     </li>
                 {% else %}
                     <li class="nav-item">
-                        <a class="btn btn-alert navbar-btn text-white" type="button"  href="{% url 'my-login' %}"> Login </a>
+                        <a class="btn btn-alert navbar-btn text-white" type="button"  href="{% url 'my-login' %}"><i class="fa-solid fa-right-to-bracket"></i>&nbsp; Login </a>
                     </li>
                 {% endif %}
                     
