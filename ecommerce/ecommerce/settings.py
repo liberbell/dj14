@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'store',
     'cart',
     'account',
+    'payment',
     'mathfilters',
     'debug_toolbar',
     'crispy_forms',
