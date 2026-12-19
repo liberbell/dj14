@@ -16,3 +16,6 @@ class ShippingAddress(models.Model):
     
     class Meta:
         verbose_name_plural = "Shipping Address"
+        
+    def __str__(self):
+        return 'Shipping Address - ' + str(self.id)
