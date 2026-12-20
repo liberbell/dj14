@@ -16,7 +16,11 @@
         <br>
         <form action="" method="post" autocomplete="off">
             {% csrf_token %}
-            {{ form|as_crispy_field }}
+            {{ form.usernme|as_crispy_field }}
+            <br>
+            {{ form.password|as_crispy_field }}
+            <br>
+            <button></button>
         </form>
     </div>
 {% endblock content %}
