@@ -4,8 +4,20 @@
 
 
 {% block content %}
-    <div class="container">
+    <style>
+        body{
+            background-color: gray;
+        }
+    </style>
+
+    <div class="container bg-white shadow-md p-5 form-layout">
         <h3>Shipping</h3>
+        <br>
+        <br>
+        <form action="" method="post" autocomplete="off">
+            {% csrf_token %}
+            {{ form|as_crispy_field }}
+        </form>
     </div>
 {% endblock content %}
     
