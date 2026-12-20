@@ -154,3 +154,5 @@ def manage_shipping(request):
     except ShippingAddress.DoesNotExist:
         
         shipping = None
+        
+    form = ShippingForm(instance=shipping)
