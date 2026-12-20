@@ -11,16 +11,29 @@
     </style>
 
     <div class="container bg-white shadow-md p-5 form-layout">
-        <h3>Shipping</h3>
+        <h3>Manage Shipping</h3>
+        <hr class="opacity-100">
         <br>
         <br>
         <form action="" method="post" autocomplete="off">
             {% csrf_token %}
-            {{ form.usernme|as_crispy_field }}
+            {{ form.full_name|as_crispy_field }}
             <br>
-            {{ form.password|as_crispy_field }}
+            {{ form.email|as_crispy_field }}
             <br>
-            <button type="submit" class="btn btn-primary navbar-btn text-white w-100 p-2"></button>
+            {{ form.address1|as_crispy_field }}
+            <br>
+            {{ form.address2|as_crispy_field }}
+            <br>
+            {{ form.city|as_crispy_field }}
+            <br>
+            {{ form.state|as_crispy_field }}
+            <br>
+            {{ form.zipcode|as_crispy_field }}
+            <br>
+            <button type="submit" class="btn btn-primary navbar-btn text-white w-100 p-2">Update Shipping</button>
+            <br>
+            <br>
         </form>
     </div>
 {% endblock content %}
