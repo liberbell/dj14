@@ -8,6 +8,9 @@ def checkout(request):
         
         try:
             shipping_address = ShippingAddress.objects.get(user=request.user.id)
+            context = {"shipping": shipping_address}
+            
+            return render(request, "payment/checkout.html", context=context)
         except:
             pass
     
