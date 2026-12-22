@@ -23,4 +23,9 @@ class ShippingAddress(models.Model):
         return 'Shipping Address - ' + str(self.id)
     
 class Order(models.Model):
-    pass
+    
+    full_name = models.CharField(max_length=300)
+    email = models.EmailField(max_length=254)
+    shipping_address = models.TextField(max_length=1000)
+    
+    amount_paid = models.DecimalField(max_digits=8, decimal_places=2)
