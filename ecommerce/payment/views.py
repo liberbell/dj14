@@ -23,6 +23,10 @@ def complete_order(request):
         email = request.POST.get("email")
         address1 = request.POST.get("address1")
         address2 = request.POST.get("address2")
+        city = request.POSt.get("city")
+        
+        state = request.POST.get("state")
+        zipcode = request.POST.get("zipcode")
 
 def payment_success(request):
     
