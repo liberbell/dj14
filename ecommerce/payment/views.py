@@ -18,7 +18,11 @@ def checkout(request):
 
 def complete_order(request):
 
-    pass
+    if request.post.get("action") == "post":
+        name = request.POST.get("name")
+        email = request.POST.get("email")
+        address1 = request.POST.get("address1")
+        address2 = request.POST.get("address2")
 
 def payment_success(request):
     
