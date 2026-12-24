@@ -36,8 +36,12 @@ def complete_order(request):
         
         '''
             Order variations
-            1) create order -> Account users WITH + WITHOUT shipping address
+            1) create order -> Account users WITH + WITHOUT shipping information
+            2) create order -> Guest users without an account
         '''
+        
+        if request.user.is_authenticated:
+            order = Order.objects.create(full_name=name, email=email, shipping_address=shipping_address, amount_paid=total_cost, user=request.user)
 
 
 def payment_success(request):
