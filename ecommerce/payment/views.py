@@ -1,5 +1,6 @@
 from django.shortcuts import render
-from .models import ShippingAddress
+from .models import ShippingAddress, Order, OrderItem
+from cart.cart import Cart
 
 # Create your views here.
 def checkout(request):
@@ -27,6 +28,11 @@ def complete_order(request):
         
         state = request.POST.get("state")
         zipcode = request.POST.get("zipcode")
+        
+        shipping_address = (address1 + "\n" + address2 + "\n" + city + "\n" + state + "\n" + zipcode)
+        
+        cart = Cart(request)
+        total_cost = cart.get_total()
 
 def payment_success(request):
     
