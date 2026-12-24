@@ -33,6 +33,12 @@ def complete_order(request):
         
         cart = Cart(request)
         total_cost = cart.get_total()
+        
+        '''
+            Order variations
+            1) create order -> Account users WITH + WITHOUT shipping address
+        '''
+
 
 def payment_success(request):
     
