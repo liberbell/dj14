@@ -74,12 +74,13 @@
 
                     state: $('#state').val(),
                     zipcode: $('#zipcode').val(),
-                    
+
                     csrfmiddlewaretoken: "{{ csrf_token }}",
                     action: "post",
                 },
                 success: function(json){
                     console.log(json)
+                    windows.location.replace("{% url 'payment-success' %}")
                 },
                 error: function(xhr, errmsg, err){
 
