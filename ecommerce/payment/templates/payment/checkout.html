@@ -73,9 +73,16 @@
                 color: "gold",
                 label: "paypal",
             },
-        message: {
-                amount: 100,
-            },
+        createOrder: function(data, actions) {
+            return actions.order.create({
+                purchase_units: [{
+                    amount: {
+                        value: total_price
+                    }
+                }]
+            });
+        },
+        
         async createOrder() {
                 try {
                     const response = await fetch("/api/orders", {
