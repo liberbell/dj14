@@ -160,3 +160,5 @@ DEFAULT_FROM_EMAIL = "admin@bond.com"
 INTERNAL_IPS = [
     "127.0.0.1",
 ]
+
+SECURE_CROSS_ORIGIN_OPENER_POLICY='same-origin-allow-popups',
