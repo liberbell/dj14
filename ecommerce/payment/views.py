@@ -20,7 +20,7 @@ def checkout(request):
 
 def complete_order(request):
 
-    if request.POST.get("action") == "POST":
+    if request.POST.get("action") == "post":
         name = request.POST.get("name")
         email = request.POST.get("email")
         address1 = request.POST.get("address1")
@@ -45,8 +45,8 @@ def complete_order(request):
             order = Order.objects.create(full_name=name, email=email, shipping_address=shipping_address, amount_paid=total_cost, user=request.user)
             order_id = order.pk
             
-        for item in cart:
-            OrderItem.objects.create(order_id=order_id, product=item["product"], quantity=item["qyt"], price=item["price"], user=request.user)
+            for item in cart:
+                OrderItem.objects.create(order_id=order_id, product=item["product"], quantity=item["qty"], price=item["price"], user=request.user)
                 
         else:
             order = Order.objects.create(full_name=name, email=email, shipping_address=shipping_address, amount_paid=total_cost)
