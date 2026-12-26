@@ -54,6 +54,16 @@
 
                 <button id="complete-order" type="submit" class="btn btn-primary navbar-btn text-white"> &nbsp;Complete order </button>
                 <br>
+                <div id="paypal-button-container"></div>
+                <p id="result-message"></p>
+
+            
+                <!-- Initialize the JS-SDK -->
+                <script
+                    src="https://www.paypal.com/sdk/js?client-id=test&buyer-country=US&currency=USD&components=buttons&enable-funding=venmo,paylater,card"
+                    data-sdk-integration-source="developer-studio"
+                ></script>
+                <script src="app.js"></script>
             </form>
         </div>
     </body>
