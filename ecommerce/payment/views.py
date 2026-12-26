@@ -20,12 +20,12 @@ def checkout(request):
 
 def complete_order(request):
 
-    if request.post.get("action") == "post":
+    if request.POST.get("action") == "POST":
         name = request.POST.get("name")
         email = request.POST.get("email")
         address1 = request.POST.get("address1")
         address2 = request.POST.get("address2")
-        city = request.POSt.get("city")
+        city = request.POST.get("city")
         
         state = request.POST.get("state")
         zipcode = request.POST.get("zipcode")
@@ -48,12 +48,12 @@ def complete_order(request):
         for item in cart:
             OrderItem.objects.create(order_id=order_id, product=item["product"], quantity=item["qyt"], price=item["price"], user=request.user)
                 
-    else:
-        order = Order.objects.create(full_name=name, email=email, shipping_address=shipping_address, amount_paid=total_cost)
-        order_id = order.pk
-        
-        for item in cart:
-            OrderItem.objects.create(order_id=order_id, product=item["product"], quantity=item["qyt"], price=item["price"])
+        else:
+            order = Order.objects.create(full_name=name, email=email, shipping_address=shipping_address, amount_paid=total_cost)
+            order_id = order.pk
+            
+            for item in cart:
+                OrderItem.objects.create(order_id=order_id, product=item["product"], quantity=item["qty"], price=item["price"])
             
     order_success = True
     response = JsonResponse({"success": order_success})
@@ -63,9 +63,9 @@ def complete_order(request):
 
 def payment_success(request):
     
-    for key in list(request.session.key()):
+    for key in list(request.session.keys()):
         if key == "session_key":
-            del request.session["key"]
+            del request.session[key]
     
     return render(request, "payment/payment-success.html")
 
