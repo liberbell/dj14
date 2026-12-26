@@ -60,6 +60,11 @@
         </div>
     </body>
 
+    <script
+        src="https://www.paypal.com/sdk/js?client-id=AfWI9P33RrvMnsP0OeerAriRlYOYMkGiHcN6z40KW7mDy1VF66OUUx5tNY9jsumECNbXhb74EEz0svAp&buyer-country=US&currency=USD&components=buttons&enable-funding=venmo,paylater,card"
+        data-sdk-integration-source="developer-studio"
+    ></script>
+    
     <script>
         const paypalButtons = window.paypal.Buttons({
         style: {
@@ -172,7 +177,7 @@
         const container = document.querySelector("#result-message");
         container.innerHTML = message;
     }
-    
+
         $(document).on('submit', function(e){
             e.preventDefault();
             $.ajax({
@@ -207,6 +212,6 @@
         src="https://www.paypal.com/sdk/js?client-id=AfWI9P33RrvMnsP0OeerAriRlYOYMkGiHcN6z40KW7mDy1VF66OUUx5tNY9jsumECNbXhb74EEz0svAp&buyer-country=US&currency=USD&components=buttons&enable-funding=venmo,paylater,card"
         data-sdk-integration-source="developer-studio"
     ></script>
-    <script src="{% static 'js/app.js' %}"></script>
+    <!-- <script src="{% static 'js/app.js' %}"></script> -->
 {% endblock content %}
     
